@@ -78,7 +78,7 @@ make release
 cd ..
 
 # Installing CUDD 3.0.0
-wget https://github.com/davidkebo/cudd/raw/refs/heads/main/cudd_versions/cudd-3.0.0.tar.gz
+wget https://github.com/davidkebo/cudd/releases/download/v3.0.0/cudd-3.0.0.tar.gz
 tar -zxvf cudd-3.0.0.tar.gz
 rm cudd-3.0.0.tar.gz
 cd cudd-3.0.0
