@@ -33,7 +33,7 @@ The parameter **VERSION** takes string values *alpha*, *beta* or *gamma*, in ord
 The gadget examples in this repository are pre-synthesized into gate-level netlists using Synopsys Design Compiler and the NanGate 45nm library. The respective synthesis scripts are contained in the `Scripts` directory. This step was necessary since access to Design Compiler, which is a proprietary and commercially licensed EDA tool, and the NanGate 45nm Open Cell Library, which is distributed under unclear licensing restrictions and most public download links appear dead, can be restricted. Anyone in possession of both can reproduce the netlists in this repository and synthesize their own gadgets. Alternatively, [yosys](https://github.com/yosyshq/yosys) can be used as an open-source synthesis tool, *but* the netlists it generates are typically larger and less optimized, limiting formal verification of gadgets to smaller parameters. For compositional verification this is much less problematic, hence our default use of yosys there.
 
 ## Verification Tool Installation
-We do not aim at providing (or maintaining) comprehensive installation instructions for the verification tools here. However, the following set of commands has been successfully tested for the installation of all four tools on Ubuntu Server 24.04 LTS at the time of writing.
+We do not aim at providing (or maintaining) comprehensive installation instructions for the verification tools here. However, the following set of commands has been successfully tested for the installation of all four tools on Ubuntu Server 24.04 LTS and 26.04 LTS at the time of writing.
 
 ```
 # Installing boost 1.90.0
@@ -56,6 +56,7 @@ git clone https://github.com/trolando/sylvan
 cd sylvan
 git checkout 5e9da9782885f6215f6b509ac250212df30aaf70
 sed -i "s/-Werror //g" CMakeLists.txt
+sed -i "s/3.1/3.5/g" CMakeLists.txt
 mkdir build
 cd build
 cmake ..
